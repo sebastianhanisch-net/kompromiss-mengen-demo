@@ -76,6 +76,16 @@ def test_stationen_mit_festem_preisbereich():
     assert M["gefunden"]["sanft-10"]["gewichte"]["30000"] == 10                      # mit geschenkten Preisen alle
 
 
+def test_mehr_feste_preise_finden_alle_ecken():
+    assert zahlen.preis(("sanft",), (501,))["sanft-501"]["stationen"] == 10           # „erst deutlich mehr Preise finden alle“
+
+
+def test_bei_steil_kommen_die_uebrigen_stationen_mit_den_ecken():
+    for k in (8, 10):
+        b = M["bis_voll"][f"steil-{k}"]
+        assert b["mengen_ecken"] == b["mengen_alle"]
+
+
 def test_anteil_ohne_ecke():
     z = zeile("Wie oft ist bei zufälligen")
     assert f"4 Stationen {E.zahl(100 * M['ecken']['4'])}" in z or f"4 Stationen {100 * M['ecken']['4']:.1f}".replace(".", ",") in z

@@ -200,7 +200,7 @@ with st.expander("🔬 Fachteil: Messung, Gegenprobe, Literatur"):
                                               for n in ("gewichte_ecken", "mengen_ecken", "mengen_alle")) + " |")
     st.markdown(
         "**Schritte bis dahin** (Median / schlechtester von 10 Läufen; geprüft alle 250 Schritte; Werte „steil am Ende“):\n\n" + "\n".join(zeilen)
-        + "\n\nFür dieselben Ecken brauchen die Mengen etwas länger als die Gewichte. Die übrigen Stationen finden sie ohne weiteren Aufschlag."
+        + "\n\nFür dieselben Ecken brauchen die Mengen etwas länger als die Gewichte. Bei „steil am Ende“ waren in diesen Läufen mit den beiden Ecken auch die übrigen Stationen gefunden."
     )
     zeilen = ["| Verfahren | " + " | ".join(f"{E.zahl(int(x))} Schritte" for x in marken_t) + " |", "|---|" + "---|" * len(marken_t)]
     for f in C.FORMEN:
@@ -242,7 +242,7 @@ st.markdown(
 | **Linear gewichtet** („Wert minus Preis mal Schritte“) | Eine nichtlineare Gewichtung, die die verbrauchte Zeit kennt, kann auch Stationen unter der Hülle erreichen (in den gemessenen Lagern alle, Fachteil). |
 | **Eine Strategie je Fahrt** | Darf man abwechseln, ist jede Station unter der Hülle im Mittel überboten oder ersetzbar (Experiment oben). |
 | **Feste Wege** | Mit Zufall beim Fahren wird das Rechnen mit Mengen aufwendiger und ist hier nicht gezeigt. |
-| **Preise der Gewichte geschenkt** | Mit festem Bereich braucht man viele Preise und findet trotzdem nicht jede Ecke (Zahlen oben). |
+| **Preise der Gewichte geschenkt** | Mit festem Bereich 0 bis 50 reichen 101 Preise nicht für jede Ecke (Zahlen oben); bei „sanft“ finden erst deutlich mehr Preise alle. |
 | **Zwei Ziele, höchstens 10 Stationen, Tabelle** | Mengen wachsen mit der Zahl der Kompromisse; bei vielen Zielen oder großen Lagern ist nichts gemessen. |
 | **Gezählt wird der kürzeste Weg** | Eine Station gilt erst als gefunden, wenn die gelernte Fahrt sie ohne Umweg erreicht. |
 """
