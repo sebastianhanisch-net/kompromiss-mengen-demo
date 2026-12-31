@@ -9,22 +9,26 @@
   "sanft-5": {
    "ohne_beste": 0.7910447761194029,
    "groesster_verlust": 0.452,
-   "stationen": 2.0
+   "stationen": 2.0,
+   "nah_gelernt": true
   },
   "sanft-101": {
    "ohne_beste": 0.1044776119402985,
    "groesster_verlust": 0.0045,
-   "stationen": 7.0
+   "stationen": 7.0,
+   "nah_gelernt": true
   },
   "zufall-5": {
    "ohne_beste": 0.6323383084577114,
    "groesster_verlust": 0.9354838709677419,
-   "stationen": 1.7
+   "stationen": 1.7,
+   "nah_gelernt": true
   },
   "zufall-101": {
    "ohne_beste": 0.0029850746268656717,
    "groesster_verlust": 0.005376344086021506,
-   "stationen": 3.3
+   "stationen": 3.3,
+   "nah_gelernt": true
   }
  },
  "gefunden": {

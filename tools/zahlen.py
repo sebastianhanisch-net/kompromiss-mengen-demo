@@ -108,7 +108,7 @@ def preis(formen=("sanft", "zufall"), anzahlen=(5, 101)) -> dict:
     out = {}
     for form in formen:
         for n in anzahlen:
-            anteile, groesste, stationen = [], [], []
+            anteile, groesste, stationen, nah = [], [], [], []
             for seed in range(LAEUFE):
                 env = Lager(werte(form, 10, seed))
                 gew, strom = A.Gewichte(env, PREIS_OBEN * (np.arange(n) + 0.5) / n), A.Erkunden(env, seed)
@@ -117,6 +117,7 @@ def preis(formen=("sanft", "zufall"), anzahlen=(5, 101)) -> dict:
                 station, dauer = gew.fahrten()
                 v, t = np.array(env.v, float), np.array(zeiten(10), float)
                 stationen.append(len(A.stationen_der_gewichte(station, dauer)))
+                nah.append(bool(np.any((station == 0) & (dauer == 1))))   # nächste Station auf kürzestem Weg gelernt
                 test = A.raster(env, 201)
                 gelernt = np.where(station >= 0, v[station], 0.0)[None, :] - test[:, None] * dauer[None, :]
                 beste = (v[None, :] - test[:, None] * t[None, :]).max(axis=1)
@@ -124,7 +125,7 @@ def preis(formen=("sanft", "zufall"), anzahlen=(5, 101)) -> dict:
                 anteile.append(np.mean(f > 1e-12))
                 groesste.append(groesster_verlust(v, t, station, dauer, A.preis_oben(env)) / v.max())
             out[f"{form}-{n}"] = {"ohne_beste": float(np.mean(anteile)), "groesster_verlust": float(max(groesste)),
-                                  "stationen": float(np.mean(stationen))}
+                                  "stationen": float(np.mean(stationen)), "nah_gelernt": all(nah)}
             print("preis", form, n, out[f"{form}-{n}"], flush=True)
     return out
 

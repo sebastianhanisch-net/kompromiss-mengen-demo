@@ -37,12 +37,15 @@ Alle Zahlen: `tools/zahlen.py` → `daten/messung.json`, geprüft in `tests/test
 | Wie viele Stationen finden die Gewichte? (10 Stationen, 30.000 Schritte, geschenkter Preisbereich) | steil **2** von 10, zufällig im Mittel **3,4**, sanft **10**: jeweils so viele, wie es Ecken gibt |
 | Und die Mengen? | in allen drei Fällen **10** von 10 |
 | Sind die Gewichte dort, wo sie reichen, langsamer? | Nein, etwas schneller: sanft, 10.000 Schritte, 8,6 (Gewichte) gegen 8,3 (Mengen) Stationen |
-| Schritte bis zu allen Stationen bzw. Ecken, 8 Stationen (Median / schlechtester Lauf) | Mengen alle Stationen **7.375** / 10.750, Gewichte alle Ecken 5.875 / 9.750 |
+| Schritte bis zu allen Stationen bzw. Ecken, 8 Stationen (Median / schlechtester Lauf; gleiche Zahlen für alle drei Wertefolgen) | Mengen alle Stationen **7.375** / 10.750, Gewichte alle Ecken 5.875 / 9.750 |
 | Dasselbe bei 10 Stationen | Mengen **22.000** / 24.750, Gewichte 19.250 / 24.000 |
 | Gibt es eine Gewichtung, die auch alle findet? | Ja, in den gemessenen Lagern: Tschebyscheff mit Zeit im Zustand, hier mindestens so schnell (2.000 Schritte: 5,2 gegen 4,8 Stationen) |
 | Braucht man für neue Preise neues Lernen? | Nein. Mit den geschenkten Preisen (jede Ecke hat einen) liefert die beste gelernte Fahrt, fertig gelernt, sofort das beste Ergebnis; mit festem Bereich 0 bis 50 fehlt sie bei **101** Preisen für 10,4 % (sanft) bzw. 0,3 % (zufällig) der neuen Preise aus dem Bereich, in dem sich die beste Station ändert, bei **5** Preisen für 79,1 % bzw. 63,2 % |
-| Wie viel geht dabei höchstens verloren (in % des größten Stationswerts; über alle Preise, 10 Läufe, aufgerundet)? | 101 Preise: 0,5 % bzw. 0,6 %; 5 Preise: 45,2 % bzw. 93,6 % |
+| Wie viel geht dabei höchstens verloren (in % des größten Stationswerts; über alle Preise ab 0, 10 Läufe, aufgerundet)? | 101 Preise: 0,5 % bzw. 0,6 %; 5 Preise: 45,2 % bzw. 93,6 % |
 | Wie oft ist bei zufälligen Werten eine Station keine Ecke? (2.000 Lager) | 4 Stationen 30,0 %, 6: 45,1 %, 8: 55,6 %, 10: 62,4 % |
+
+Zum größten Verlust: `tools/zahlen.py` rechnet bis 10 % über dem größten Preis, bei dem sich die beste Station noch ändert. Darüber geht in den gemessenen Läufen nichts verloren,
+denn dort ist die nächste Station die beste, und jeder Lauf hat sie auf kürzestem Weg gelernt.
 
 **Was aus dem Aufbau folgt und nicht gemessen werden musste:** Dass fertig gelernte lineare Gewichte nur die Ecken wählen, ist Geometrie. Dass die Mengen für alle drei
 Wertefolgen **dieselben Zahlen** liefern, folgt aus dem Aufbau: Das Erkunden hängt nicht von den Werten ab, und für die Mengen zählt nur ihre Reihenfolge.

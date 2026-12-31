@@ -48,6 +48,7 @@ def test_schritte_bis_voll():
         z, b = zeile(anfang), M["bis_voll"][f"steil-{k}"]
         assert f"**{E.zahl(b['mengen_alle'][0])}** / {E.zahl(b['mengen_alle'][1])}" in z
         assert f"{E.zahl(b['gewichte_ecken'][0])} / {E.zahl(b['gewichte_ecken'][1])}" in z
+        assert b == M["bis_voll"][f"zufall-{k}"] == M["bis_voll"][f"sanft-{k}"]
         assert b["mengen_alle"][0] >= b["gewichte_ecken"][0]                              # die Mengen sind nicht schneller
 
 
@@ -69,6 +70,15 @@ def test_preisbereich():
         assert text in z, text
     assert f"101 Preise: {auf(p['sanft-101']['groesster_verlust'])} % bzw. {auf(p['zufall-101']['groesster_verlust'])} %" in v
     assert f"5 Preise: {auf(p['sanft-5']['groesster_verlust'])} % bzw. {auf(p['zufall-5']['groesster_verlust'])} %" in v
+
+
+def test_ueber_dem_preisbereich_geht_nichts_verloren():
+    """README „über alle Preise ab 0“: gerechnet ist bis `preis_oben`; darüber ist die nächste Station die beste, und jeder Lauf hat sie gelernt."""
+    neu = zahlen.preis()
+    for name, werte_je in neu.items():
+        assert werte_je == pytest.approx(M["preis"][name]), name
+        assert werte_je["nah_gelernt"] is True, name
+    assert set(neu) == set(M["preis"]) and "jeder Lauf hat sie auf kürzestem Weg gelernt" in README
 
 
 def test_stationen_mit_festem_preisbereich():
